@@ -1,0 +1,14 @@
+{
+  "network": "Clarke",
+  "chainId": 4221,
+  "contract": "0x1119cd591f80ed4c073ed4faf8059e3d294c7784",
+  "deploymentProtocolId": "0x3c3df33d28df2d692562aa3e38fd20935f97e7521aa2f2e1d98c32e6f6eceafb",
+  "sourceSha256": "609200c2678fe63f7aed10a6899c22d38f9f002dc7d4490c80f1a338ea58daf5",
+  "writesEnabled": true,
+  "sha256": {
+    "index.html": "957c8eaa8a89a9420e59e16114ee507c72481586fb9efff2c691c905d3c2638d",
+    "assets/genlayer-C35WN6as.js": "75b4a6df2fc7cc5db9ec35d8bc0d8bd56cc1835e104f8f5fb4a5f3e4c0084ed7",
+    "assets/index-CJ_1Jz7y.js": "5b868cfabd7a6d43c5e524604c0833334faba8ead6d9bdaa51b752dd5ff3a901",
+    "assets/index-DzQNgUVI.css": "43237d4d82d8e6ff762f0d8f82ce4fb39ffd4b70abd3eca0d365151bc708aa21"
+  }
+}
