@@ -3,7 +3,7 @@
 
 
  Test Files  2 passed (2)
-      Tests  10 passed (10)
-   Start at  03:56:57
-   Duration  198ms (transform 58ms, setup 0ms, import 205ms, tests 32ms, environment 0ms)
+      Tests  11 passed (11)
+   Start at  04:06:28
+   Duration  205ms (transform 61ms, setup 0ms, import 207ms, tests 36ms, environment 0ms)
 

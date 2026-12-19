@@ -14,9 +14,9 @@
     "deploy/abi.json": "98f30cbdc697ea543daaa1900e63bfae92126600f16c02a8ea0cd701e084d25f",
     "deploy/fee-inputs.reference.json": "cda23db71288190ebb2effa3663d63f2411fe227f206abaed8b4a59f35acda38",
     "package-lock.json": "cf0f5ce4c6ad9c39bae65e3e615bae643ec8fcc96ff8b408367054a73b6c67f3",
-    "dist/index.html": "41c0f26e5043b9c334b0db3cd0c7beb57a0595175da2199593b5d72d083c3073",
+    "dist/index.html": "f3fe62bec7a2275b2501a593708896002f902e3e84fd74a8890907d97d725b90",
     "dist/assets/genlayer-Z_tTNl_I.js": "bf73d1bcb57c70f05b8385443aab78708515e11673e6db1bd3a9ae70c43e56b5",
-    "dist/assets/index-CvLfngFe.js": "5e60d8af5410a3c86cbb0dcd9875c56cd84abd38b6e74a2d5fda49ed54ff602d",
-    "dist/assets/index-DzQNgUVI.css": "43237d4d82d8e6ff762f0d8f82ce4fb39ffd4b70abd3eca0d365151bc708aa21"
+    "dist/assets/index-DzQNgUVI.css": "43237d4d82d8e6ff762f0d8f82ce4fb39ffd4b70abd3eca0d365151bc708aa21",
+    "dist/assets/index-HShO-_rv.js": "449d2d7e9a6e367ac3fe23edc3888f35db1cff8f876ea3d0e8a5982101df09cf"
   }
 }

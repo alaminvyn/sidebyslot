@@ -15,6 +15,8 @@ Prior verification established real Clarke consensus on an existing separate con
 
 ## After explicit owner approval
 
+The local owner console is available at `/deploy/owner.html` when running the Vite development server on localhost. It connects to the injected wallet, verifies the exact release fingerprint and prepares a single quoted deployment. The production site serves neither this console nor its deployment controls.
+
 1. Run `genlayer network set testnet-clarke` and `genlayer network info`. Verify the release source against `deploy/release-manifest.json`. Use a current Clarke-aware CLI and an approved deterministic deployment quote. A quote must have both `distribution` and `feeValue`. Recheck the network and amount in the signing UI.
 2. Deploy the exact source with `genlayer deploy --contract contracts/sidebyslot.py --args <reviewer-wallet> --fees '<reviewed-deploy-fees-json>'`. Record both identifiers as soon as available. Require the deployment’s protocol receipt to be `Finalized` and `FinishedWithReturn`. Match the exact bytes returned by `gen_getContractCode` and verify that a finalized `snapshot` has the three open second seats.
 3. Configure the finalized contract address locally with `VITE_SIDEBYSLOT_CONTRACT`. Set `VITE_SIDEBYSLOT_WRITES=true` only when the owner authorizes live wallet actions, then rebuild. The frontend verifies the chain, AddressManager, deployed source, closed-seat state and reviewer permission before preparing a quote. It displays the signer, recipient and GEN quote before asking the wallet to sign. The `request` method sends no value apart from protocol fees and uses no cross-contract messages.
@@ -26,7 +28,7 @@ Prior verification established real Clarke consensus on an existing separate con
 
 - Open the app and verify the mode at the top. Use local preview to explore the three examples without a wallet. The preview labels each decision as illustrative.
 - On a configured live build, anyone can retrieve a finalized decision by its request ID. A wallet authorized by the organizer can also prepare and sign a fresh request on an open slot. Selecting an example does not sign a transaction.
-- Select the slot, inspect the incumbent booking and the prefilled activity, connect the reviewer wallet, then select **Prepare wallet request**. Check the fee and choose **Sign with wallet**. Use **Refresh transaction** to follow consensus. Refreshing never submits a new request.
+- Select the slot, inspect the incumbent booking and the prefilled activity, connect the reviewer wallet, then select **Prepare wallet request**. Choose **Review wallet transaction**, check the protocol deposit and the EVM gas ceiling, then choose **Open wallet confirmation**. Confirm the transaction in your wallet. Use **Refresh transaction** to follow consensus. Refreshing never submits a new request.
 - If the wallet submitted a transaction and the app has no protocol ID, use the saved EVM hash or enter the hash from wallet activity in the recovery control. Pay attention to the account and Clarke network. Require **Finalized · verified** for a confirmed live result.
 
 ## Independent release evidence

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SideBySlot · Owner deployment</title>
+</head>
+<body>
+  <main class="owner panel">
+    <p class="owner-context">SideBySlot · Local owner console</p>
+    <h1>Deploy to Clarke</h1>
+    <p>The connected wallet becomes the organizer and can run all three examples. Verify the source fingerprint and review the fees before you open your wallet.</p>
+    <p id="source"></p>
+    <div class="form-actions">
+      <button id="quote" class="primary">Connect wallet and quote deployment</button>
+      <button id="review" class="secondary" hidden>Prepare wallet transaction</button>
+      <button id="send" class="primary" hidden>Open wallet confirmation</button>
+      <button id="refresh" class="secondary" hidden>Refresh deployment status</button>
+    </div>
+    <pre id="details" aria-live="polite"></pre>
+    <p id="result" role="status"></p>
+  </main>
+  <script type="module" src="/deploy/owner.ts"></script>
+</body>
+</html>

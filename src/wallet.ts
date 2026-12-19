@@ -1,4 +1,4 @@
-import { isAddress, zeroAddress, type Address, type Hex } from 'viem';
+import { formatEther, isAddress, zeroAddress, type Address, type Hex } from 'viem';
 
 export const CLARKE_CHAIN = 4221;
 export const CHAIN_HEX = '0x107d';
@@ -77,3 +77,20 @@ export function userRejected(error: unknown): boolean {
   }
   return false;
 }
+
+export function envelopeFees(params: unknown, account: Address, recipient: Address, deposit: bigint) {
+  const call = Array.isArray(params) ? params[0] as {
+    from?: string; to?: string; chainId?: string; value?: unknown; gas?: unknown; gasPrice?: unknown;
+  } | undefined : undefined;
+  const quantity = (value: unknown) => typeof value === 'string' && /^0x[a-f0-9]+$/i.test(value);
+  if (!call || !sameAddress(call.from, account) || !sameAddress(call.to, recipient) ||
+      call.chainId !== CHAIN_HEX || !quantity(call.value) || !quantity(call.gas) || !quantity(call.gasPrice) ||
+      BigInt(call.value as string) !== deposit) {
+    throw new Error('Could not verify the wallet transaction and its fee fields.');
+  }
+  const gasFee = BigInt(call.gas as string) * BigInt(call.gasPrice as string);
+  if (gasFee <= 0n || gasFee > 100000000000000000n) throw new Error('The EVM fee is outside the safety ceiling.');
+  return { protocol: formatEther(deposit), gas: formatEther(gasFee), maximum: formatEther(deposit + gasFee) };
+}
+
+export type EnvelopeFees = ReturnType<typeof envelopeFees>;

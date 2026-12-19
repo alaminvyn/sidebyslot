@@ -50,7 +50,7 @@ test('preview connects an injected wallet but exposes no signing action', async 
   await page.goto('/');
   await page.getByRole('button', { name: 'Connect wallet' }).click();
   await expect(page.getByRole('button', { name: '0xf6db…d52b' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Sign with wallet' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Review wallet transaction' })).toHaveCount(0);
 });
 
 test('wallet absence has an actionable error and leaves the preview usable', async ({ page }) => {

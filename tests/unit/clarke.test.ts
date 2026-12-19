@@ -44,7 +44,10 @@ beforeEach(() => {
     estimateTransactionFees: mocks.estimate,
     writeContract: async (args: unknown) => {
       mocks.write(args);
-      await opts.provider.request({ method: 'eth_sendTransaction' });
+      await opts.provider.request({ method: 'eth_sendTransaction', params: [{
+        from: account, to: '0xa44222E0beDaB12329557499ae6E555b1c9D02ee', chainId: '0x107d',
+        value: '0xa', gas: '0x5208', gasPrice: '0x1',
+      }] });
       return protocol;
     },
   }));
@@ -95,7 +98,9 @@ describe('Clarke wallet and finalized readback integration', () => {
     const save = vi.fn();
     const provider: WalletProvider = { request: vi.fn(async ({ method }) =>
       method === 'eth_accounts' ? [account] : method === 'eth_chainId' ? '0x107d' : hash) };
-    const tracked = await sdk.submitRequest(quote, provider, save);
+    const review = vi.fn(async () => true);
+    const tracked = await sdk.submitRequest(quote, provider, save, review);
+    expect(review).toHaveBeenCalledWith({ protocol: '0.00000000000000001', gas: '0.000000000000021', maximum: '0.00000000000002101' });
     expect(mocks.write).toHaveBeenCalledWith(expect.objectContaining({
       address, functionName: 'request', args: ['morning', id, details.activity], leaderOnly: false,
     }));
@@ -109,6 +114,7 @@ describe('Clarke wallet and finalized readback integration', () => {
 
   it('blocks unauthorized requests, occupied slots, and mismatched deployed byte source before writing', async () => {
     const sdk = await import('../../src/clarke');
+    await expect(sdk.prepareRequest(address, { ...details, slot: 'midday' })).rejects.toThrow('compatible morning booking first');
     allowed = false;
     await expect(sdk.prepareRequest(address, details)).rejects.toThrow('reviewer authorization');
     occupied = true;
@@ -122,12 +128,22 @@ describe('Clarke wallet and finalized readback integration', () => {
     const sdk = await import('../../src/clarke');
     const quote = await sdk.prepareRequest(address, details);
     const provider: WalletProvider = { request: vi.fn(async ({ method }) => method === 'eth_accounts' ? [account] : '0x107d') };
-    await expect(sdk.submitRequest({ ...quote, quotedAt: Date.now() - 61000 }, provider, vi.fn())).rejects.toThrow('expired');
+    await expect(sdk.submitRequest({ ...quote, quotedAt: Date.now() - 61000 }, provider, vi.fn(), vi.fn())).rejects.toThrow('expired');
     vi.stubEnv('VITE_SIDEBYSLOT_WRITES', 'false');
     vi.resetModules();
     const readonly = await import('../../src/clarke');
-    await expect(readonly.submitRequest(quote, provider, vi.fn())).rejects.toThrow('signing is disabled');
+    await expect(readonly.submitRequest(quote, provider, vi.fn(), vi.fn())).rejects.toThrow('signing is disabled');
     expect(mocks.write).not.toHaveBeenCalled();
+  });
+
+  it('leaves the wallet untouched if the owner declines the full fee review', async () => {
+    const sdk = await import('../../src/clarke');
+    const quote = await sdk.prepareRequest(address, details);
+    const provider: WalletProvider = { request: vi.fn(async ({ method }) => method === 'eth_accounts' ? [account] : '0x107d') };
+    const save = vi.fn();
+    await expect(sdk.submitRequest(quote, provider, save, async () => false)).rejects.toThrow('Wallet request canceled');
+    expect(vi.mocked(provider.request).mock.calls.some(([call]) => call.method === 'eth_sendTransaction')).toBe(false);
+    expect(save).not.toHaveBeenCalled();
   });
 
   it('rejects accepted, failed or unrelated outcomes as finalized booking proof', async () => {

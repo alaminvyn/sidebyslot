@@ -1,0 +1,6 @@
+.owner { max-width: 660px; width: calc(100% - 28px); margin: 8vh auto; padding: 28px; }
+.owner h1 { font: 46px/1 Georgia, serif; margin: 10px 0 18px; letter-spacing: -.045em; }
+.owner-context { color: #5b46a9; font-weight: 700; }
+.owner p, .owner pre { overflow-wrap: anywhere; white-space: pre-wrap; }
+.owner .form-actions { margin: 22px 0; }
+.owner [hidden] { display: none; }

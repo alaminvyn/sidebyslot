@@ -7,14 +7,14 @@ import {
 import contractSource from '../contracts/sidebyslot.py?raw';
 import fees from '../deploy/fee-inputs.reference.json';
 import { decisionFromRecord, demoSlots, isRequestId, normalizeActivity, policy, type Slot, type SlotId } from './domain';
-import { captureWallet, CLARKE_CHAIN, isHash, sameAddress, verifyWallet, type WalletProvider } from './wallet';
+import { captureWallet, CLARKE_CHAIN, envelopeFees, isHash, sameAddress, verifyWallet, type EnvelopeFees, type WalletProvider } from './wallet';
 
-const RPC = 'https://rpc.clarke.genlayer.com';
+export const RPC = 'https://rpc.clarke.genlayer.com';
 const MANAGER = '0xA79dA7c238905fD0F10298cD579B0733ad1B1d0E';
 const GENESIS = '0x17d89764d4f4f963158fc4c5e8f2cb670c2837740b35f37081c12860c3df97e4';
 const MANAGER_ABI = parseAbi(['function addressManager() view returns (address)']);
 const CREATED = parseAbi(['event CreatedTransaction(bytes32 indexed txId, uint256 txSlot)']);
-const consensus = '0xa44222E0beDaB12329557499ae6E555b1c9D02ee';
+export const consensus = '0xa44222E0beDaB12329557499ae6E555b1c9D02ee';
 const consensusData = '0x16Ef1E1EF400A7fE0e572445974b95DA17370de9';
 const readClient = () => createClient({ chain: testnetClarke, endpoint: RPC });
 const config = import.meta.env.VITE_SIDEBYSLOT_CONTRACT?.trim();
@@ -53,22 +53,26 @@ async function finalizedView(address: Address, method: string, args: string[] = 
   return abi.calldata.decode(hexToBytes(hex(result.data)));
 }
 
-export async function verifyDeployment(address: Address) {
+export async function verifyClarke() {
   if (!sameAddress(testnetClarke.consensusMainContract?.address, consensus) ||
       !sameAddress(testnetClarke.consensusDataContract?.address, consensusData)) {
     throw new Error('The GenLayer SDK is configured for an unexpected consensus deployment.');
   }
-  const [chain, block, manager, code] = await Promise.all([
+  const [chain, block, manager] = await Promise.all([
     rpc<Hex>('eth_chainId', []),
     rpc<{ hash: Hex }>('eth_getBlockByNumber', ['0x0', false]),
     rpc<Hex>('eth_call', [{ to: consensusData,
       data: encodeFunctionData({ abi: MANAGER_ABI, functionName: 'addressManager' }) }, 'latest']),
-    rpc<string>('gen_getContractCode', [{ address, status: 'finalized' }]),
   ]);
   const actualManager = decodeFunctionResult({ abi: MANAGER_ABI, functionName: 'addressManager', data: manager });
   if (Number(chain) !== CLARKE_CHAIN || block.hash !== GENESIS || !sameAddress(actualManager, MANAGER)) {
     throw new Error('RPC did not prove the expected Clarke deployment.');
   }
+}
+
+export async function verifyDeployment(address: Address) {
+  await verifyClarke();
+  const code = await rpc<string>('gen_getContractCode', [{ address, status: 'finalized' }]);
   const source = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(code), (c) => c.charCodeAt(0)));
   if (source !== contractSource) throw new Error('Deployed contract source differs from this SideBySlot build.');
   return readSnapshot(address);
@@ -97,6 +101,14 @@ export async function prepareRequest(address: Address, request: RequestDetails) 
   if (!isRequestId(request.id) || request.id.slice(0, 40) !== request.account.slice(2).toLowerCase()) throw new Error('Request ID is not bound to this wallet.');
   const slots = await verifyDeployment(address);
   if (slots.find((slot) => slot.id === request.slot)?.booking) throw new Error('The second seat has already been booked.');
+  if (request.slot !== 'morning') {
+    const morning = slots.find((slot) => slot.id === 'morning');
+    if (!morning?.booking) throw new Error('Finalize and verify the compatible morning booking first.');
+    const proved = decisionFromRecord(JSON.parse(String(await finalizedView(address, 'request_result', [morning.booking]))));
+    if (proved.verdict !== 'ALLOW' || proved.slot !== 'morning' || proved.id !== morning.booking) {
+      throw new Error('Could not verify the finalized compatible morning booking.');
+    }
+  }
   if (await finalizedView(address, 'can_request', [request.account]) !== true) {
     throw new Error('This wallet needs reviewer authorization from the organizer.');
   }
@@ -117,17 +129,27 @@ export async function prepareRequest(address: Address, request: RequestDetails) 
 export type Quote = Awaited<ReturnType<typeof prepareRequest>>;
 type SdkProvider = NonNullable<NonNullable<Parameters<typeof createClient>[0]>['provider']>;
 
-export async function submitRequest(quote: Quote, provider: WalletProvider, save: (data: Tracking) => void) {
+export async function submitRequest(
+  quote: Quote, provider: WalletProvider, save: (data: Tracking) => void, review: (fees: EnvelopeFees) => Promise<boolean>,
+) {
   if (!writesEnabled || !contractAddress || !sameAddress(quote.address, contractAddress)) throw new Error('Live signing is disabled.');
   await verifyWallet(provider, quote.request.account);
   if (Date.now() - quote.quotedAt > 60000) throw new Error('This quote expired. Prepare a fresh quote before signing.');
   const tracked: Tracking = { ...quote.request, attempted: true };
+  const persist = captureWallet(provider, () => save({ ...tracked }), (hash) => {
+    tracked.evmHash = hash;
+    save({ ...tracked });
+  });
+  const reviewProvider: WalletProvider = { async request(envelope) {
+    if (envelope.method !== 'eth_sendTransaction') return provider.request(envelope);
+    const fees = envelopeFees(envelope.params, quote.request.account, consensus, quote.estimate.feeValue);
+    if (!await review(fees)) throw Object.assign(new Error('Wallet request canceled.'), { code: 4001 });
+    await verifyWallet(provider, quote.request.account);
+    if (Date.now() - quote.quotedAt > 120000) throw new Error('The reviewed quote expired before signing.');
+    return persist.request(envelope);
+  } };
   const client = createClient({
-    chain: testnetClarke, endpoint: RPC, account: quote.request.account,
-    provider: captureWallet(provider, () => save({ ...tracked }), (hash) => {
-      tracked.evmHash = hash;
-      save({ ...tracked });
-    }) as SdkProvider,
+    chain: testnetClarke, endpoint: RPC, account: quote.request.account, provider: reviewProvider as SdkProvider,
   });
   const txId = await client.writeContract({
     address: quote.address, functionName: 'request', args: args(quote.request), leaderOnly: false,

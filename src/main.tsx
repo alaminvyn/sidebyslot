@@ -6,7 +6,7 @@ import type { Address, Hex } from 'viem';
 import { contractAddress, feeProfileStatus, hasConfigError, inspectRequest, prepareRequest, readPublicDecision,
   submitRequest, verifyDeployment, writesEnabled, type Quote, type Tracking } from './clarke';
 import { demoSlots, isRequestId, isSlotId, outcomes, scenarios, type Decision, type SlotId, type Verdict } from './domain';
-import { browserWallet, connectClarke, EXPLORER, isHash, userRejected, type WalletProvider } from './wallet';
+import { browserWallet, connectClarke, EXPLORER, isHash, userRejected, type EnvelopeFees, type WalletProvider } from './wallet';
 import './style.css';
 
 const trackingKey = `sidebyslot:clarke:${contractAddress?.toLowerCase() ?? 'preview'}`;
@@ -34,6 +34,7 @@ function App() {
   const [account, setAccount] = useState<Address | null>(null);
   const [provider, setProvider] = useState<WalletProvider | null>(null);
   const [quote, setQuote] = useState<Quote | null>(null);
+  const [feeReview, setFeeReview] = useState<{ fees: EnvelopeFees; confirm: (approved: boolean) => void } | null>(null);
   const [tracking, setTracking] = useState(loadTracking);
   const currentTracking = useRef(tracking);
   const [terminal, setTerminal] = useState(false);
@@ -135,12 +136,13 @@ function App() {
     setQuote(null);
     setStatus('Waiting for wallet');
     try {
-      const item = await submitRequest(prepared, provider, saveTracked);
+      const item = await submitRequest(prepared, provider, saveTracked, (fees) =>
+        new Promise<boolean>((confirm) => setFeeReview({ fees, confirm })));
       await refresh(item);
     } catch (error) {
       if (userRejected(error) && !(currentTracking.current as Tracking | null)?.evmHash) clearTracking();
       throw error;
-    }
+    } finally { setFeeReview(null); }
   });
 
   const recover = () => run(async () => {
@@ -153,7 +155,8 @@ function App() {
   const displayed = decision?.verdict ?? preview;
   const OutcomeIcon = displayed ? verdictIcon[displayed] : ShieldCheck;
   const isDefaultActivity = activity === scenario.activity;
-  const sendAllowed = online && writesEnabled && !!account && !slot.booking && activityBytes <= 600 && activity.trim().length >= 12;
+  const morningVerified = slots.some((item) => item.id === 'morning' && item.booking);
+  const sendAllowed = online && writesEnabled && !!account && (slotId === 'morning' || morningVerified) && !slot.booking && activityBytes <= 600 && activity.trim().length >= 12;
 
   return <div className="shell">
     <header className="topbar">
@@ -215,12 +218,23 @@ function App() {
           {quote && <div className="quote"><strong>Wallet review</strong><span>Clarke · {quote.total} GEN quoted maximum deposit</span>
             <span>From {short(quote.request.account)} to {short(quote.address)}</span><small>Unused fees can be refunded. Reference fee inputs are {feeProfileStatus}.</small>
           </div>}
+          {feeReview && <div className="quote" role="status">
+            <strong>Final transaction fee review</strong>
+            <span>Protocol deposit: {feeReview.fees.protocol} GEN</span>
+            <span>EVM gas ceiling: {feeReview.fees.gas} GEN</span>
+            <span>Maximum for this envelope: {feeReview.fees.maximum} GEN</span>
+            <div className="form-actions">
+              <button className="primary" type="button" onClick={() => { feeReview.confirm(true); setFeeReview(null); }}>Open wallet confirmation <ArrowRight size={18} /></button>
+              <button className="secondary" type="button" onClick={() => { feeReview.confirm(false); setFeeReview(null); }}>Cancel wallet request</button>
+            </div>
+          </div>}
           <div className="form-actions">
             {!live && <button className="primary" type="button" disabled={!isDefaultActivity} onClick={() => setPreview(scenario.verdict)}>Preview scenario <ArrowRight size={18} /></button>}
             {!live && !isDefaultActivity && <p className="action-note">Local preview runs the three supplied examples. Custom activities require a live contract.</p>}
             {live && !quote && !tracking && <button className="primary" type="button" disabled={busy || !sendAllowed} onClick={prepare}>Prepare wallet request <ArrowRight size={18} /></button>}
-            {quote && <><button className="primary" type="button" disabled={busy} onClick={sign}>Sign with wallet <ArrowRight size={18} /></button><button className="secondary" disabled={busy} onClick={() => setQuote(null)}>Cancel quote</button></>}
+            {quote && <><button className="primary" type="button" disabled={busy} onClick={sign}>Review wallet transaction <ArrowRight size={18} /></button><button className="secondary" disabled={busy} onClick={() => setQuote(null)}>Cancel quote</button></>}
             {live && !writesEnabled && <p className="action-note"><LockKeyhole size={14} /> Read-only deployment review</p>}
+            {live && writesEnabled && slotId !== 'morning' && !morningVerified && <p className="action-note">Finalize the compatible morning booking before running this case.</p>}
             {live && writesEnabled && !account && !tracking && <p className="action-note">Connect an authorized reviewer wallet to request a booking.</p>}
             {tracking && !terminal && <button className="secondary" disabled={busy} onClick={() => run(() => refresh(tracking))}><RefreshCw size={15} /> Refresh transaction</button>}
             {tracking && terminal && <button className="secondary" disabled={busy} onClick={clearTracking}>Start another request</button>}

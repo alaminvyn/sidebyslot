@@ -1,0 +1,19 @@
+{
+  "network": "testnet-clarke",
+  "sourceSha256": "609200c2678fe63f7aed10a6899c22d38f9f002dc7d4490c80f1a338ea58daf5",
+  "constructorSimulation": "success",
+  "consumedMeteringFromSimulation": null,
+  "deployment": {
+    "basis": "reference inputs after successful deterministic constructor simulation",
+    "leaderTimeunitsAllocation": "150",
+    "validatorTimeunitsAllocation": "300",
+    "executionBudgetPerRound": "1000000000000000",
+    "appealRounds": "1",
+    "rotations": ["3", "3"],
+    "maxFeeWei": "100000000000000000"
+  },
+  "semantic": {
+    "basis": "reference only until the first real request finalizes",
+    "inputs": "fee-inputs.reference.json"
+  }
+}
