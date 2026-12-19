@@ -27,16 +27,22 @@ function loadTracking(): Tracking | null {
 
 function Mark() { return <span className="brand-mark" aria-hidden="true"><span /><span /></span>; }
 
+type Inspection = Awaited<ReturnType<typeof inspectRequest>>;
+type Startup = { slots: typeof demoSlots; summary?: Inspection; recoveryError?: string };
+
 function App() {
+  const [tracking, setTracking] = useState(loadTracking);
+  const currentTracking = useRef(tracking);
+  const initialTracking = useRef(tracking);
+  const initialRead = useRef<Promise<Startup> | null>(null);
+  const [restoring, setRestoring] = useState(Boolean(contractAddress && (tracking?.evmHash || tracking?.txId)));
   const [slots, setSlots] = useState(demoSlots);
-  const [slotId, setSlotId] = useState<SlotId>('morning');
-  const [activity, setActivity] = useState(scenarios.morning.activity);
+  const [slotId, setSlotId] = useState<SlotId>(tracking?.slot ?? 'morning');
+  const [activity, setActivity] = useState(tracking?.activity ?? scenarios.morning.activity);
   const [account, setAccount] = useState<Address | null>(null);
   const [provider, setProvider] = useState<WalletProvider | null>(null);
   const [quote, setQuote] = useState<Quote | null>(null);
   const [feeReview, setFeeReview] = useState<{ fees: EnvelopeFees; confirm: (approved: boolean) => void } | null>(null);
-  const [tracking, setTracking] = useState(loadTracking);
-  const currentTracking = useRef(tracking);
   const [terminal, setTerminal] = useState(false);
   const [preview, setPreview] = useState<Verdict | null>(null);
   const [decision, setDecision] = useState<Decision | null>(null);
@@ -54,10 +60,28 @@ function App() {
 
   useEffect(() => {
     if (!contractAddress) return;
+    const address = contractAddress;
+    const saved = initialTracking.current;
     let active = true;
-    verifyDeployment(contractAddress).then((result) => {
-      if (active) { setSlots(result); setOnline(true); }
-    }).catch((error: unknown) => { if (active) setNotice(describe(error)); });
+    // Restore an existing request once. A pending request remains manually refreshable.
+    initialRead.current ??= verifyDeployment(address).then(async (slots): Promise<Startup> => {
+      if (!saved?.txId && !saved?.evmHash) return { slots };
+      try { return { slots, summary: await inspectRequest(address, saved) }; }
+      catch (error) { return { slots, recoveryError: describe(error) }; }
+    });
+    initialRead.current.then(({ slots, summary, recoveryError }) => {
+      if (!active) return;
+      setSlots(slots);
+      setOnline(true);
+      if (saved && currentTracking.current === saved) {
+        if (summary) applyInspection(saved, summary);
+        if (recoveryError) setNotice(recoveryError);
+      }
+    }).catch((error: unknown) => {
+      if (active) setNotice(describe(error));
+    }).finally(() => {
+      if (active) setRestoring(false);
+    });
     return () => { active = false; };
   }, []);
 
@@ -93,6 +117,12 @@ function App() {
     setManualHash('');
   }
 
+  function startAnotherRequest() {
+    clearTracking();
+    const next = slots.find((item) => !item.booking);
+    if (next) choose(next.id);
+  }
+
   function choose(id: SlotId) {
     setSlotId(id);
     setActivity(scenarios[id].activity);
@@ -119,7 +149,10 @@ function App() {
 
   async function refresh(item: Tracking) {
     if (!contractAddress) return;
-    const summary = await inspectRequest(contractAddress, item);
+    applyInspection(item, await inspectRequest(contractAddress, item));
+  }
+
+  function applyInspection(item: Tracking, summary: Inspection) {
     if (summary.txId && item.txId !== summary.txId) saveTracked({ ...item, txId: summary.txId });
     setStatus(summary.status);
     if (summary.decision && summary.slots) {
@@ -236,8 +269,8 @@ function App() {
             {live && !writesEnabled && <p className="action-note"><LockKeyhole size={14} /> Read-only deployment review</p>}
             {live && writesEnabled && slotId !== 'morning' && !morningVerified && <p className="action-note">Finalize the compatible morning booking before running this case.</p>}
             {live && writesEnabled && !account && !tracking && <p className="action-note">Connect an authorized reviewer wallet to request a booking.</p>}
-            {tracking && !terminal && <button className="secondary" disabled={busy} onClick={() => run(() => refresh(tracking))}><RefreshCw size={15} /> Refresh transaction</button>}
-            {tracking && terminal && <button className="secondary" disabled={busy} onClick={clearTracking}>Start another request</button>}
+            {tracking && !terminal && <button className="secondary" disabled={busy || restoring} onClick={() => run(() => refresh(tracking))}><RefreshCw size={15} /> {restoring ? 'Checking saved request' : 'Refresh transaction'}</button>}
+            {tracking && terminal && <button className="secondary" disabled={busy} onClick={startAnotherRequest}>Start another request</button>}
           </div>
           {tracking && <div className="tracked">
             <span>Request <code>{tracking.id}</code></span>
