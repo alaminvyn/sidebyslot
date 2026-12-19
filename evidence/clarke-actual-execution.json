@@ -1,0 +1,38 @@
+{
+  "rpc": "https://rpc.clarke.genlayer.com",
+  "protocol_tx_id": "0x62e2f3368e84a6b539d801ae2d75ce9f7d638306e73fefa02f256198e1bc45fe",
+  "submission_evm_hash": "0x431782531489256230ba891a2582af9078fbfdcbb4e1fd4fe51d4c7482634ed0",
+  "receipt": {
+    "recipient": "0x99f27d023e152178391fc516057b4c8ee0eb65b2",
+    "status": 7,
+    "statusName": "Finalized",
+    "result": 1,
+    "txExecutionResultName": "FinishedWithReturn"
+  },
+  "source_sha256": "a26ae6ed89d44519c4863de53d73f6aee5bd7e32fb17fdaf4c533b5b8d8ed086",
+  "deployed_source_equals_local": true,
+  "source_calls_genvm_llm": true,
+  "source_uses_custom_validator": true,
+  "source_also_retrieves_web_evidence": true,
+  "finalized_read_status": {
+    "code": 0,
+    "message": "success"
+  },
+  "decision": {
+    "id": "e7b8c1bcbe0aae53ea6315bb3b9df9f9684d9d36e164b8e18e114a919705e0d6",
+    "adjudicator": "0x99F27D023E152178391fc516057B4C8ee0eb65b2",
+    "source": "un-electricity",
+    "verdict": "COMPATIBLE",
+    "code": "POLICY_MATCH",
+    "findings": {
+      "definition": "MATCH",
+      "intended_use": "MATCH",
+      "lineage": "MATCH",
+      "methodology": "MATCH",
+      "scope": "MATCH",
+      "units": "MATCH"
+    },
+    "time": 1797540782
+  },
+  "receipt_method": "propose"
+}

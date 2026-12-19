@@ -1,0 +1,22 @@
+Warning: could not resolve latest GenVM version from genlayerlabs/genvm-manager (<urlopen error [Errno 8] nodename nor servname provided, or not known>); checking the local cache
+Warning: could not resolve latest GenVM version from genlayerlabs/genvm-manager (<urlopen error [Errno 8] nodename nor servname provided, or not known>); checking the local cache
+✓ Lint passed (3 checks)
+✓ Validation passed
+  Contract: SideBySlot
+  Methods: 5 (3 view, 2 write)
+WARNING: File `gltest.config.yaml` not found in the current directory, using default config, create a `gltest.config.yaml` file to manage multiple networks
+INFO: Clearing artifacts directory: artifacts
+INFO: Using the following configuration:
+INFO:   RPC URL: http://127.0.0.1:4000/api
+INFO:   Selected Network: localnet
+INFO:   Available networks: ['localnet', 'studio_devnet', 'studionet', 'testnet_bradbury', 'testnet_clarke']
+INFO:   Selected chain type: localnet
+INFO:   Available chains: localnet, studio_devnet, studionet, testnet_bradbury, testnet_clarke
+INFO:   Contracts directory: contracts
+INFO:   Artifacts directory: artifacts
+INFO:   Environment: .env
+INFO:   Default wait interval: 3000 ms
+INFO:   Default wait retries: 50
+INFO:   Leader only mode: False
+.............                                                            [100%]
+13 passed in 0.30s

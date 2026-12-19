@@ -1,0 +1,77 @@
+{
+  "ctor": {
+    "params": [
+      [
+        "initial_reviewer",
+        "string"
+      ]
+    ],
+    "kwparams": {}
+  },
+  "methods": {
+    "authorize_reviewer": {
+      "params": [
+        [
+          "account",
+          "string"
+        ],
+        [
+          "authorized",
+          "bool"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
+    "can_request": {
+      "params": [
+        [
+          "account",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "bool"
+    },
+    "request": {
+      "params": [
+        [
+          "slot",
+          "string"
+        ],
+        [
+          "request_id",
+          "string"
+        ],
+        [
+          "activity",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "string",
+      "payable": false
+    },
+    "request_result": {
+      "params": [
+        [
+          "request_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "string"
+    },
+    "snapshot": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "string"
+    }
+  }
+}

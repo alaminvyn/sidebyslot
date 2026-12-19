@@ -1,0 +1,22 @@
+{
+  "app": "SideBySlot",
+  "intendedNetwork": "testnet-clarke",
+  "chainId": 4221,
+  "addressManager": "0xA79dA7c238905fD0F10298cD579B0733ad1B1d0E",
+  "genVmVersion": "0.4.0",
+  "runner": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0",
+  "liveContractAddress": null,
+  "approvalPending": true,
+  "feeProfileStatus": "unmeasured",
+  "buildMode": "default local preview, signing disabled",
+  "sha256": {
+    "contracts/sidebyslot.py": "609200c2678fe63f7aed10a6899c22d38f9f002dc7d4490c80f1a338ea58daf5",
+    "deploy/abi.json": "98f30cbdc697ea543daaa1900e63bfae92126600f16c02a8ea0cd701e084d25f",
+    "deploy/fee-inputs.reference.json": "cda23db71288190ebb2effa3663d63f2411fe227f206abaed8b4a59f35acda38",
+    "package-lock.json": "cf0f5ce4c6ad9c39bae65e3e615bae643ec8fcc96ff8b408367054a73b6c67f3",
+    "dist/index.html": "41c0f26e5043b9c334b0db3cd0c7beb57a0595175da2199593b5d72d083c3073",
+    "dist/assets/genlayer-Z_tTNl_I.js": "bf73d1bcb57c70f05b8385443aab78708515e11673e6db1bd3a9ae70c43e56b5",
+    "dist/assets/index-CvLfngFe.js": "5e60d8af5410a3c86cbb0dcd9875c56cd84abd38b6e74a2d5fda49ed54ff602d",
+    "dist/assets/index-DzQNgUVI.css": "43237d4d82d8e6ff762f0d8f82ce4fb39ffd4b70abd3eca0d365151bc708aa21"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "method": "gen_call",
+  "simulationOnly": true,
+  "sourceSha256": "609200c2678fe63f7aed10a6899c22d38f9f002dc7d4490c80f1a338ea58daf5",
+  "status": {
+    "code": 0,
+    "message": "success"
+  },
+  "feeAccounting": null,
+  "feeReport": null
+}

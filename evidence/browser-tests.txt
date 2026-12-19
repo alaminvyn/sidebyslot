@@ -1,0 +1,13 @@
+[WebServer] (node:5578) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:5580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/reviewer.spec.ts:9:1 › desktop reviewer walks through all three labelled local previews (760ms)
+  ✓  2 tests/e2e/reviewer.spec.ts:32:1 › mobile clarification fits without horizontal scrolling (178ms)
+  ✓  3 tests/e2e/reviewer.spec.ts:42:1 › preview connects an injected wallet but exposes no signing action (143ms)
+  ✓  4 tests/e2e/reviewer.spec.ts:56:1 › wallet absence has an actionable error and leaves the preview usable (147ms)
+
+  4 passed (1.8s)

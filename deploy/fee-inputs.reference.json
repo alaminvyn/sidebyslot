@@ -1,0 +1,11 @@
+{
+  "status": "unmeasured",
+  "network": "testnet-clarke",
+  "method": "request",
+  "leaderTimeunitsAllocation": "150",
+  "validatorTimeunitsAllocation": "300",
+  "executionBudgetPerRound": "1000000000000000",
+  "appealRounds": "1",
+  "rotations": ["3", "3"],
+  "maxFeeWei": "100000000000000000"
+}

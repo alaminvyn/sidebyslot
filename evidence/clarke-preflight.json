@@ -1,0 +1,89 @@
+{
+  "mode": "read-only RPC and leader-mode simulation; no state writes",
+  "clarke_rpc": "https://rpc.clarke.genlayer.com",
+  "reference": {
+    "existing_transaction": "0xb442362ec357cc08a3d8d30b8b95d43484b9ab4f736b3307d74951c07eaa940f",
+    "receipt": {
+      "recipient": "0xdd85713cb9ea4f4a9ef242cb99aa3479fb50b9e3",
+      "status": 7,
+      "statusName": "Finalized",
+      "result": 1,
+      "txExecutionResultName": "FinishedWithReturn"
+    },
+    "view": {
+      "status": {
+        "code": 0,
+        "message": "success"
+      },
+      "decoded": {
+        "decision_id": "e7b8c1bcbe0aae53ea6315bb3b9df9f9684d9d36e164b8e18e114a919705e0d6",
+        "evidence_digest": "81ade955c71e400e7b8c6ba8f0285aace2f1b6c1c78029614b7826c17c91d37c",
+        "kind": "ACTIVATION",
+        "policy_digest": "55b61d7215a58fada605e155012ffcad0f2072290d35da191e08b0326b784b40",
+        "source": "un-electricity",
+        "time": 1797563145,
+        "version": 1
+      }
+    }
+  },
+  "deterministic_control": {
+    "status": {
+      "code": 0,
+      "message": "success"
+    },
+    "stdout": "",
+    "stderr": ""
+  },
+  "minimal_llm_control": {
+    "jsonrpc": "2.0",
+    "error": {
+      "code": -32603,
+      "message": "Internal error"
+    },
+    "id": 1
+  },
+  "semantic": {
+    "positive": {
+      "expected": "ALLOW",
+      "observed_rpc": {
+        "jsonrpc": "2.0",
+        "error": {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        "id": 1
+      }
+    },
+    "negative": {
+      "expected": "CONFLICT",
+      "observed_rpc": {
+        "jsonrpc": "2.0",
+        "error": {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        "id": 1
+      }
+    },
+    "clarification": {
+      "expected": "NEEDS_CLARIFICATION",
+      "observed_rpc": {
+        "jsonrpc": "2.0",
+        "error": {
+          "code": -32603,
+          "message": "Internal error"
+        },
+        "id": 1
+      }
+    }
+  },
+  "bradbury_rpc": "https://rpc.bradbury.genlayer.com",
+  "bradbury_positive": {
+    "jsonrpc": "2.0",
+    "error": {
+      "code": -32603,
+      "message": "Internal error"
+    },
+    "id": 1
+  }
+}
