@@ -2,6 +2,12 @@
 
 SideBySlot helps a library or community room decide whether a second group can share an existing quiet-use booking. The demo has one fictional room and three fixed slots. Each slot can hold one additional booking.
 
+## Live on GenLayer Clarke
+
+[Open SideBySlot](https://alaminvyn.github.io/sidebyslot/) · [Verify the three finalized outcomes](deploy/LIVE-EVIDENCE.md)
+
+Contract `0x1119cd591f80ed4c073ed4faf8059e3d294c7784` is deployed on Clarke (chain ID `4221`). Silent laptop work received `ALLOW` and booked the morning seat. The pronunciation workshop received `CONFLICT` and the underspecified workshop received `NEEDS_CLARIFICATION`. Both other seats remained open. Use the request IDs in the evidence guide to inspect finalized decisions without connecting a wallet.
+
 ## Run locally
 
 ```sh

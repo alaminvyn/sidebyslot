@@ -1,0 +1,84 @@
+{
+  "caseId": "afternoon",
+  "network": "Clarke",
+  "chainId": 4221,
+  "checkedAtUtc": "2026-12-20T03:48:02.295Z",
+  "evmHash": "0x54cb9859910aabdfe94fecc3a2a7363cd5d1539c8a6faf813820b1ef1f5eac1b",
+  "txId": "0xfa2b3fa1b203b51708023dcc4868f2fbdedee16539b4bcfed378fdd935e7b73d",
+  "address": "0x1119cd591f80ed4c073ed4faf8059e3d294c7784",
+  "actor": "0xf6dbf59ccaa56d044c3e7bb72a136b96c277d52b",
+  "status": "Finalized",
+  "execution": "FinishedWithReturn",
+  "feeAccounting": {
+    "deposit": "9000000000094694",
+    "userValue": "0",
+    "distribution": {
+      "leaderTimeunitsAllocation": "150",
+      "validatorTimeunitsAllocation": "300",
+      "appealRounds": "1",
+      "executionBudgetPerRound": "1000000000000000",
+      "totalMessageFees": "0",
+      "rotations": [
+        "3",
+        "3"
+      ],
+      "maxPriceGenPerTimeUnit": "2",
+      "storageFeeMaxGasPrice": "300000000",
+      "receiptFeeMaxGasPrice": "12000000"
+    },
+    "locked": {
+      "genPerTimeUnit": "1",
+      "storageUnitPrice": "250000000",
+      "receiptGasPrice": "10000000"
+    },
+    "consumed": {
+      "executionConsumed": "2486160000000",
+      "storageFeeUsed": "5250000000",
+      "messageFeesConsumed": "0",
+      "messageFeesBudgetTotal": "0"
+    },
+    "hasAllocations": false,
+    "allocations": null,
+    "allocationPolicy": "open"
+  },
+  "sourceSha256": "609200c2678fe63f7aed10a6899c22d38f9f002dc7d4490c80f1a338ea58daf5",
+  "snapshot": {
+    "app": "SideBySlot",
+    "organizer": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+    "policy": "Quiet Co-use v1. Activities must not require speech audible to the incumbent group or audible media. Silent individual work and headphone listening are permitted.",
+    "slots": [
+      {
+        "booking": "f6dbf59ccaa56d044c3e7bb72a136b96c277d52b2ce9dd1376a4c3645111faeb3141bd20",
+        "id": "morning",
+        "incumbent": "Individual revision. The group needs quiet throughout the session.",
+        "time": "09:00–10:00",
+        "title": "Exam preparation"
+      },
+      {
+        "booking": "",
+        "id": "midday",
+        "incumbent": "Participants read silently and need quiet throughout the session.",
+        "time": "11:30–12:30",
+        "title": "Silent reading club"
+      },
+      {
+        "booking": "",
+        "id": "afternoon",
+        "incumbent": "Participants study individually and need quiet throughout the session.",
+        "time": "14:00–15:00",
+        "title": "Independent study"
+      }
+    ],
+    "version": 1
+  },
+  "decision": {
+    "activity": "A small group will run a planning workshop. The format and sound requirements are still to be decided.",
+    "actor": "0xf6dBF59cCaA56D044c3e7Bb72a136B96C277d52B",
+    "booking": "",
+    "id": "f6dbf59ccaa56d044c3e7bb72a136b96c277d52bd5282bf067fc7eb470e0c7e2183df608",
+    "reason": "SOUND_UNSPECIFIED",
+    "slot": "afternoon",
+    "verdict": "NEEDS_CLARIFICATION"
+  },
+  "verified": true
+}

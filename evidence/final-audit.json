@@ -1,0 +1,52 @@
+{
+  "project": "SideBySlot",
+  "chainId": 4221,
+  "network": "Clarke",
+  "contract": "0x1119cd591f80ed4c073ed4faf8059e3d294c7784",
+  "sourceSha256": "609200c2678fe63f7aed10a6899c22d38f9f002dc7d4490c80f1a338ea58daf5",
+  "deploymentBuild": "d56ac447ae02077bb297decf2186b1685d0555bf",
+  "receipts": [
+    {
+      "case": "deployment",
+      "evmHash": "0x507449412d87e4ddeebdeeefda382d499210c2f741a3b3c7a35de95f3669403a",
+      "protocolId": "0x3c3df33d28df2d692562aa3e38fd20935f97e7521aa2f2e1d98c32e6f6eceafb",
+      "status": "Finalized",
+      "execution": "FinishedWithReturn",
+      "verdict": null,
+      "evidence": "live-deployment.json"
+    },
+    {
+      "case": "morning",
+      "evmHash": "0xb808eec93d42a42c2f8f02b820756465e5fed628d74c9cb0f5dd493cf1015942",
+      "protocolId": "0x7828fc805d8b6d102e89c686153b9cc0ca297d74ea5049827590274c18c572eb",
+      "status": "Finalized",
+      "execution": "FinishedWithReturn",
+      "verdict": "ALLOW",
+      "evidence": "live-morning.json"
+    },
+    {
+      "case": "midday",
+      "evmHash": "0x7fe98a06f7e517019e6b0b039ecedf65283184074e1b967c3b7fcd605c5a2119",
+      "protocolId": "0x308d7edc0513bad870d4c9c615c4bf5e4eb56ea365fa2ffeaf60c6cf00046e2e",
+      "status": "Finalized",
+      "execution": "FinishedWithReturn",
+      "verdict": "CONFLICT",
+      "evidence": "live-midday.json"
+    },
+    {
+      "case": "afternoon",
+      "evmHash": "0x54cb9859910aabdfe94fecc3a2a7363cd5d1539c8a6faf813820b1ef1f5eac1b",
+      "protocolId": "0xfa2b3fa1b203b51708023dcc4868f2fbdedee16539b4bcfed378fdd935e7b73d",
+      "status": "Finalized",
+      "execution": "FinishedWithReturn",
+      "verdict": "NEEDS_CLARIFICATION",
+      "evidence": "live-afternoon.json"
+    }
+  ],
+  "stateTransitions": "One morning second seat assigned. Midday and afternoon kept the same booking state as after the morning request.",
+  "finalizedSlots": {
+    "morning": "f6dbf59ccaa56d044c3e7bb72a136b96c277d52b2ce9dd1376a4c3645111faeb3141bd20",
+    "midday": "",
+    "afternoon": ""
+  }
+}

@@ -2,9 +2,9 @@
 
 ## Release state
 
-This package contains the v0.4.0 contract, generated ABI, source and production build hashes, reference fee inputs, browser screenshots, and test logs. The production build opens in local preview with signing disabled. SideBySlot has no live contract address or finalized transaction evidence yet.
+SideBySlot is deployed on Clarke at `0x1119cd591f80ed4c073ed4faf8059e3d294c7784`. The deployment and all three owner-approved booking cases have verified finalized receipts and state readback. See [live evidence and the independent verifier](LIVE-EVIDENCE.md).
 
-Prior verification established real Clarke consensus on an existing separate contract, an explicit finalized state read, and a profile-style fee quote without simulating an LLM call. SideBySlot still needs its own live deployment, a measured execution fee record, and three finalized scenario receipts. The reference quote is a conservative starting input and is not a measurement of this contract. [Existing Clarke execution](../evidence/clarke-actual-execution.json) · [Earlier read-only preflight](../evidence/clarke-preflight.json)
+The default local build opens in preview with signing disabled. The published build points at the verified Clarke contract. The initial reference fee inputs remain distinct from observed fee accounting, which is recorded in each live evidence JSON. The following deployment procedure is retained for reproducibility.
 
 ## Network and signer
 
