@@ -1,0 +1,26 @@
+{
+  "network": "Clarke",
+  "chainId": 4221,
+  "contract": "0x1119cd591f80ed4c073ed4faf8059e3d294c7784",
+  "deploymentProtocolId": "0x3c3df33d28df2d692562aa3e38fd20935f97e7521aa2f2e1d98c32e6f6eceafb",
+  "sourceSha256": "609200c2678fe63f7aed10a6899c22d38f9f002dc7d4490c80f1a338ea58daf5",
+  "writesEnabled": true,
+  "change": "Widen the desktop content container from 1160 to 1240 CSS px.",
+  "url": "https://sidebyslot.vercel.app/",
+  "plan": "Hobby",
+  "verifiedAtUtc": "2026-12-20T04:22:28.386Z",
+  "sha256": {
+    "index.html": "3aed0f64743fe6768e73bcc800b1f2385100f14678a77cb0f958b87f71c40fb4",
+    "assets/genlayer-U1wr-KVg.js": "034a9b5a3ff62033f4df3ad1a208b2938f66a5020ea60b140bc394b5bf01befe",
+    "assets/index-Bea7zwBz.js": "66b1ebb2170096b72fe13b612fbc6c97a95df3779b0cb7148359fbf06d48504e",
+    "assets/index-CGUEB_XE.css": "24ed313af9f139da1582ab8115710c816adf38c15101f459423c5502205a5ae8"
+  },
+  "rpcCors": "Production origin permitted",
+  "clarkeReadback": {
+    "protocolId": "0xfa2b3fa1b203b51708023dcc4868f2fbdedee16539b4bcfed378fdd935e7b73d",
+    "status": "Finalized",
+    "execution": "FinishedWithReturn",
+    "decision": "NEEDS_CLARIFICATION",
+    "booking": ""
+  }
+}

@@ -10,6 +10,9 @@ test('desktop reviewer walks through all three labelled local previews', async (
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Can these plans share a room?' })).toBeVisible();
+  const bounds = await page.locator('.shell').boundingBox();
+  expect(bounds?.width).toBe(1240);
+  expect(bounds?.x).toBe(100);
   await expect(page.getByRole('heading', { name: 'Awaiting a request' })).toBeVisible();
   const preview = page.getByRole('button', { name: 'Preview scenario' });
   await preview.click();
@@ -36,6 +39,7 @@ test('mobile clarification fits without horizontal scrolling', async ({ page }) 
   await page.getByRole('button', { name: 'Preview scenario' }).click();
   await expect(page.getByRole('heading', { name: 'More detail needed' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  expect((await page.locator('.shell').boundingBox())?.width).toBe(366);
   await page.screenshot({ path: 'evidence/mobile.png', fullPage: true, animations: 'disabled' });
 });
 

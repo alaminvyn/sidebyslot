@@ -11,7 +11,7 @@ button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .54; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 3px solid #7e63d3; outline-offset: 4px; }
-.shell { width: min(1160px, calc(100% - 72px)); margin: auto; }
+.shell { width: min(1240px, calc(100% - 72px)); margin: auto; }
 .topbar { height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .brand { display: inline-flex; gap: 8px; align-items: center; font-size: 23px; font-weight: 750; letter-spacing: -.07em; white-space: nowrap; }
 .brand > span:last-child { margin-left: -7px; color: #5b46a9; }

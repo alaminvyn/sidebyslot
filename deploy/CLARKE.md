@@ -4,7 +4,7 @@
 
 SideBySlot is deployed on Clarke at `0x1119cd591f80ed4c073ed4faf8059e3d294c7784`. The deployment and all three owner-approved booking cases have verified finalized receipts and state readback. See [live evidence and the independent verifier](LIVE-EVIDENCE.md).
 
-The default local build opens in preview with signing disabled. The published build points at the verified Clarke contract. The initial reference fee inputs remain distinct from observed fee accounting, which is recorded in each live evidence JSON. The following deployment procedure is retained for reproducibility.
+The default local build opens in preview with signing disabled. The [Vercel Hobby deployment](https://sidebyslot.vercel.app/) and [GitHub Pages fallback](https://alaminvyn.github.io/sidebyslot/) point at the verified Clarke contract. The initial reference fee inputs remain distinct from observed fee accounting, which is recorded in each live evidence JSON. The following deployment procedure is retained for reproducibility.
 
 ## Network and signer
 
@@ -22,7 +22,7 @@ The local owner console is available at `/deploy/owner.html` when running the Vi
 3. Configure the finalized contract address locally with `VITE_SIDEBYSLOT_CONTRACT`. Set `VITE_SIDEBYSLOT_WRITES=true` only when the owner authorizes live wallet actions, then rebuild. The frontend verifies the chain, AddressManager, deployed source, closed-seat state and reviewer permission before preparing a quote. It displays the signer, recipient and GEN quote before asking the wallet to sign. The `request` method sends no value apart from protocol fees and uses no cross-contract messages.
 4. Start with the positive example from the authorized reviewer wallet. Check final success and the finalized booking before attempting the other two. Record actual consumed time units from the receipt and recalibrate the reference inputs for the remaining scenarios if needed. Keep per-transaction allowances and fee ceilings within owner-approved limits. A wallet request times out independently of consensus. Inspect its EVM hash or protocol ID before signing another transaction.
 5. Run the conflict and clarification examples. The remaining scenarios can be queued once the positive result is verified. If a decided transaction stalls after its appeal window, check that its current lifecycle offers `Finalize`. Only with approval for that action, use `genlayer finalize <protocol-id>` and verify the resulting stored status.
-6. After owner approval to publish, build against the confirmed contract and host the static `dist` output on a free public host such as GitHub Pages. Use the source and matching frontend build from the same release. The local preview build can always be served without a wallet.
+6. After owner approval to publish, build against the confirmed contract and upload the static output to the Vercel Hobby project. GitHub Pages provides a fallback for the same Clarke contract. Use the source and matching frontend build from the same release. The local preview build can always be served without a wallet.
 
 ## Reviewer walkthrough
 

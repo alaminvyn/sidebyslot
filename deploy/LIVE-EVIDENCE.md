@@ -5,7 +5,7 @@ The public deployment and all three booking requests returned `Finalized` and `F
 - Network: GenLayer Testnet Clarke, chain ID `4221`.
 - Contract: `0x1119cd591f80ed4c073ed4faf8059e3d294c7784`.
 - Contract source SHA-256: `609200c2678fe63f7aed10a6899c22d38f9f002dc7d4490c80f1a338ea58daf5`.
-- [Hosted app](https://alaminvyn.github.io/sidebyslot/) · [Build manifest](../evidence/hosted-build-manifest.json) · [Final audit](../evidence/final-audit.json)
+- [Vercel production app](https://sidebyslot.vercel.app/) · [GitHub Pages fallback](https://alaminvyn.github.io/sidebyslot/) · [Vercel build manifest](../evidence/vercel-build-manifest.json) · [Fallback build manifest](../evidence/hosted-build-manifest.json) · [Final audit](../evidence/final-audit.json)
 
 | Case | Finalized decision | State after execution | Evidence |
 | --- | --- | --- | --- |
