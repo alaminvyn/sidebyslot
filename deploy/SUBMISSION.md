@@ -23,6 +23,7 @@ A room label or calendar overlap cannot tell whether two activities can coexist.
 ## Links
 
 - [Live application](https://sidebyslot.vercel.app/)
+- [Portal logo PNG](assets/sidebyslot-logo-512.png)
 - [GitHub Pages fallback](https://alaminvyn.github.io/sidebyslot/)
 - [Source repository](https://github.com/alaminvyn/sidebyslot)
 - [Contract in the chain explorer](https://scan.testnet-chain.genlayer.com/address/0x1119cd591f80ed4c073ed4faf8059e3d294c7784)
